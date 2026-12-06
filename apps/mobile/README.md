@@ -8,7 +8,9 @@ This folder contains the app screen and Expo configuration. From the repository 
 
 ```powershell
 cd apps/mobile
-npx expo install
+npm install
+npx expo install --fix
+npx expo-doctor
 ```
 
 If this checkout does not yet contain a generated Expo package manifest, initialize the project with the blank TypeScript template in a temporary folder, then bring its generated `package.json`, `tsconfig.json`, and lockfile into this folder. Keep the supplied `App.tsx` and `app.json`.
