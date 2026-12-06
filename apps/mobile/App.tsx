@@ -94,7 +94,7 @@ export default function App() {
   }, []);
 
   const activeStats = useMemo(
-    () => player?.stats.find((stat) => stat.gameSlug === selectedGame) ?? player?.stats[0] ?? null,
+    () => player?.stats.find((stat) => stat.gameSlug === selectedGame) ?? null,
     [player, selectedGame],
   );
 
@@ -116,7 +116,10 @@ export default function App() {
       const foundPlayer = playerPayload as Player;
       setPlayer(foundPlayer);
 
-      const game = selectedGame || foundPlayer.stats[0]?.gameSlug;
+      const game = foundPlayer.stats.some((stat) => stat.gameSlug === selectedGame)
+        ? selectedGame
+        : foundPlayer.stats[0]?.gameSlug ?? selectedGame;
+      if (game) setSelectedGame(game);
       const matchUrl = new URL(`${API_URL}/api/players/${encodeURIComponent(cleanUsername)}/matches`);
       if (game) matchUrl.searchParams.set("game", game);
       const matchResponse = await fetch(matchUrl.toString());
