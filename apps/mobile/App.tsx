@@ -224,7 +224,7 @@ export default function App() {
                 <Text style={styles.playerName}>{player.username}</Text>
                 <Text style={styles.platform}>{(player.platform ?? "PLATFORM UNKNOWN").replace("_", " ").toUpperCase()}</Text>
               </View>
-              <View style={styles.profileBadge}><Text style={styles.profileBadgeText}>VERIFIED DATA</Text></View>
+              <View style={styles.profileBadge}><Text style={styles.profileBadgeText}>DB PROFILE</Text></View>
             </View>
 
             {activeStats ? (
